@@ -7,7 +7,7 @@ namespace BankingSystem
         static void Main()
         {
             double balance = 0;
-            int choice;
+            int choice = 0;
 
             while (true) // iteration statement
             {
@@ -18,41 +18,41 @@ namespace BankingSystem
                 Console.WriteLine("4. Exit");
 
                 Console.Write("Enter your choice: ");
-                choice = Convert.ToInt32(Console.ReadLine());
+                if (!int.TryParse(Console.ReadLine(), out choice))
+                {
+                    Console.WriteLine("Invalid input. Try again.");
+                    continue; // jump statement
+                }
 
                 switch (choice) // selection statement
                 {
                     case 1:
-                        Console.Write("Enter deposit amount: ");
+                        Console.Write("Enter amount to deposit: ");
                         double deposit = Convert.ToDouble(Console.ReadLine());
 
-                        if (deposit <= 0)
+                        if (deposit > 0) // selection (if)
                         {
-                            Console.WriteLine("Invalid amount!");
-                            continue; // jump statement
-                        }
-
-                        balance += deposit;
-                        Console.WriteLine("Amount deposited successfully.");
-                        break;
-
-                    case 2:
-                        Console.Write("Enter withdrawal amount: ");
-                        double withdraw = Convert.ToDouble(Console.ReadLine());
-
-                        if (withdraw > balance)
-                        {
-                            Console.WriteLine("Insufficient balance!");
-                        }
-                        else if (withdraw <= 0)
-                        {
-                            Console.WriteLine("Invalid amount!");
-                            continue;
+                            balance += deposit;
+                            Console.WriteLine("Deposit successful.");
                         }
                         else
                         {
+                            Console.WriteLine("Invalid amount.");
+                        }
+                        break;
+
+                    case 2:
+                        Console.Write("Enter amount to withdraw: ");
+                        double withdraw = Convert.ToDouble(Console.ReadLine());
+
+                        if (withdraw > 0 && withdraw <= balance)
+                        {
                             balance -= withdraw;
-                            Console.WriteLine("Amount withdrawn successfully.");
+                            Console.WriteLine("Withdrawal successful.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Insufficient balance or invalid amount.");
                         }
                         break;
 
@@ -62,15 +62,15 @@ namespace BankingSystem
 
                     case 4:
                         Console.WriteLine("Exiting program...");
-                        break; // exits switch
+                        break; // jump statement
 
                     default:
-                        Console.WriteLine("Invalid choice!");
-                        continue;
+                        Console.WriteLine("Invalid choice.");
+                        continue; // jump statement
                 }
 
                 if (choice == 4)
-                    break; // exits while loop
+                    break; // exit loop
             }
         }
     }
